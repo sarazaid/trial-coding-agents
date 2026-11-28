@@ -1,0 +1,21 @@
+# Machine de calcul de VoilaClip : les workers distants, du démarrage à l'extinction (infra/calcul/README.md).
+[Unit]
+Description=VoilaClip - workers distants (machine de calcul)
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+# CALCUL_BRANCHE (branche de repli quand le commit du site n'est pas encore connu ; main par défaut).
+EnvironmentFile=-/etc/voilaclip/superviseur.env
+ExecStart=/usr/local/bin/voilaclip-superviseur
+Restart=always
+RestartSec=15
+# L'extinction par le fournisseur laisse le temps de rendre les tâches en cours à la file (voilaclip/worker.py). La
+# base est jointe par un tunnel ouvert DEPUIS le serveur de l'application (aucun service local à attendre ici) : une
+# extinction se fait donc en deux temps (voilaclip/calcul.py : vidange, plus rien n'est pris, puis extinction).
+TimeoutStopSec=40
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

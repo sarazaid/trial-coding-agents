@@ -1,0 +1,7 @@
+# Machine de calcul seulement (infra/calcul/README.md, « Transcription locale ») : l'image du site ne les installe
+# pas (≈ 310 Mo sur un disque plein, pour un paquet qu'il n'emploie jamais : il transcrit par la passerelle). Le
+# Dockerfile les installe avec --build-arg TRANSCRIPTION_LOCALE=1, que passe infra/calcul/superviseur.sh.
+# Sans eux, TRANSCRIBE_BACKEND=faster_whisper retombe sur la passerelle (WHISPER_REPLI_PASSERELLE).
+# Le modèle n'est pas dans l'image : téléchargé au premier usage (voilaclip/media/transcribe.py, modele_epingle).
+faster-whisper==1.2.1
+ctranslate2==4.9.0

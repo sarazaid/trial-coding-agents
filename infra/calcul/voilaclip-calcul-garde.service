@@ -1,0 +1,29 @@
+# La garde de la machine de calcul de VoilaClip (infra/calcul/garde.py) : un passage, lancé par la minuterie.
+# Installation : infra/calcul/README.md. Unité durcie : utilisateur éphémère, réglages passés en « credential »
+# (lisibles par ce seul passage), rien d'écrit hors de son dossier d'état ; un passage à la fois (verrou dans garde.py).
+[Unit]
+Description=VoilaClip - garde de la machine de calcul (un passage)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/voilaclip-calcul/garde.py
+TimeoutStartSec=90
+DynamicUser=yes
+LoadCredential=garde.env:/etc/voilaclip/garde.env
+StateDirectory=voilaclip-calcul-garde
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=

@@ -1,0 +1,42 @@
+# MediaMTX du développement et de l'auto-hébergement (deploy/docker-compose.yml, DIRECT=local) : reçoit le direct
+# d'OBS (RTMP 1935, SRT 8890) et l'enregistre en segments de 10 s dans le volume `live`, partagé avec VoilaClip.
+# En production, c'est la machine « direct » qui reçoit : infra/direct/mediamtx.yml (même réglage, plus RTMPS).
+# Aucun lecteur extérieur : seule la publication est permise, et elle est autorisée par VoilaClip (chemin + clé de
+# diffusion du streamer). Image minimale : aucun crochet ; début et fin se lisent dans l'API (voilaclip/direct.py).
+logLevel: warn
+readTimeout: 10s
+writeTimeout: 10s
+
+rtmp: yes
+rtmpAddress: :1935
+srt: yes
+srtAddress: :8890
+rtsp: no
+hls: no
+webrtc: no
+moq: no
+playback: no
+metrics: no
+pprof: no
+# API de contrôle, lue par le veilleur du site (DIRECT_API=http://mediamtx:9997) ; jamais publiée hors du réseau compose.
+api: yes
+apiAddress: :9997
+
+# La vraie adresse (avec le secret du récepteur) vient de MTX_AUTHHTTPADDRESS (docker-compose.yml).
+authMethod: http
+authHTTPAddress: http://web:8000/api/live/auth
+authHTTPExclude:
+  - action: api
+
+pathDefaults:
+  # Un seul envoi par chemin : un second envoi est refusé tant que le premier tourne (il ne le remplace pas).
+  overridePublisher: no
+  record: yes
+  recordPath: /data/live/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordFormat: fmp4
+  recordPartDuration: 1s
+  recordSegmentDuration: 10s
+  recordDeleteAfter: 24h
+
+paths:
+  all_others: {}

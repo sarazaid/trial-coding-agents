@@ -1,0 +1,25 @@
+# Machine « direct » de VoilaClip : le veilleur de MediaMTX et les passages du live (ROLE=direct), sur l'image du
+# commit que le site fait tourner — le superviseur de la machine de calcul, réglé pour ce rôle (infra/direct/README.md).
+[Unit]
+Description=VoilaClip - veilleur et passages du direct (machine direct)
+After=docker.service network-online.target srv-voilaclip-data.mount voilaclip-direct-mtx.service
+Wants=network-online.target
+Requires=docker.service srv-voilaclip-data.mount
+
+[Service]
+# CALCUL_BRANCHE (branche de repli quand le commit du site n'est pas encore connu ; main par défaut).
+EnvironmentFile=-/etc/voilaclip/superviseur.env
+# Rôle « direct », conteneur voilaclip-direct, image du site telle quelle (aucune transcription locale),
+# réglages et secrets dans /etc/voilaclip/direct.env (root, 600).
+Environment=VOILACLIP_ROLE=direct
+Environment=VOILACLIP_NOM=voilaclip-direct
+Environment=VOILACLIP_BUILD_ARGS=
+Environment=CALCUL_ENV=/etc/voilaclip/direct.env
+ExecStart=/usr/local/bin/voilaclip-superviseur
+Restart=always
+RestartSec=15
+TimeoutStopSec=40
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

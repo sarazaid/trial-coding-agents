@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoilaClip — le film</title>
+<!-- Scène du film d'animation. Paramètres : ?format=16x9|9x16&lang=fr|en. Les textes sont dans textes.js, le
+     déroulé (tous les instants) dans scene.js. Fabrication : python -m scripts.film.capturer (docs/DESIGN.md). -->
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<!-- Scènes dessinées, reprises de voilaclip/web/templates/public/_scenes.html : aucune image externe, aucun jeu ni personnage réel. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#021417"/><stop offset=".62" stop-color="#0A3A40"/><stop offset="1" stop-color="#0F4F55"/></linearGradient>
+    <radialGradient id="gh"><stop offset="0" stop-color="#9FE0D6" stop-opacity=".52"/><stop offset=".42" stop-color="#58B9B0" stop-opacity=".17"/><stop offset="1" stop-color="#58B9B0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58B9B0" stop-opacity="0"/><stop offset="1" stop-color="#58B9B0" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="452"><stop offset="0" stop-color="#021417"/><stop offset=".66" stop-color="#0B4046"/><stop offset="1" stop-color="#2A8F8E"/></linearGradient>
+    <linearGradient id="gbg" gradientUnits="userSpaceOnUse" x1="0" y1="452" x2="0" y2="900"><stop offset="0" stop-color="#083036"/><stop offset="1" stop-color="#021417"/></linearGradient>
+    <radialGradient id="gbs" gradientUnits="userSpaceOnUse" cx="800" cy="452" r="520"><stop offset="0" stop-color="#F1EEE4" stop-opacity=".55"/><stop offset=".4" stop-color="#9FE0D6" stop-opacity=".16"/><stop offset="1" stop-color="#9FE0D6" stop-opacity="0"/></radialGradient>
+    <pattern id="pc" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#0F4F55" stroke-opacity=".55" stroke-width="2"/></pattern>
+    <linearGradient id="gc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14393E"/><stop offset="1" stop-color="#061315"/></linearGradient>
+    <radialGradient id="gcl" gradientUnits="userSpaceOnUse" cx="200" cy="120" r="200"><stop offset="0" stop-color="#2A8F8E" stop-opacity=".55"/><stop offset="1" stop-color="#2A8F8E" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- scène A : face au gardien (vue de côté) -->
+  <symbol id="sc-a" viewBox="0 0 1600 900">
+    <rect width="1600" height="900" fill="url(#ga)"/>
+    <circle cx="1040" cy="390" r="540" fill="url(#gh)"/>
+    <path d="M1040 390L160 40M1040 390L560-30M1040 390L1500-30M1040 390l600-130M1040 390L60 430M1040 390l600 250" stroke="#9FE0D6" stroke-opacity=".11" stroke-width="2"/>
+    <path fill="#073038" d="M480 430h40v300h-40zM556 500h30v230h-30zM1470 520h34v210h-34z" opacity=".75"/>
+    <path fill="#06292E" d="M0 330h110v570H0zM160 450h84v450h-84zM300 270h64v630h-64zM1360 300h96v600h-96zM1500 410h100v490h-100z"/>
+    <path fill="#052226" d="M90 520h60v380H90zM430 600h50v300h-50zM1250 480h70v420h-70z"/>
+    <path d="M110 330v400M244 450v280M364 270v460M1360 300v430M1500 410v320M480 600v130M1250 480v250" stroke="#2A8F8E" stroke-opacity=".6" stroke-width="3"/>
+    <g fill="#F1EEE4"><circle cx="420" cy="250" r="3" opacity=".5"/><circle cx="610" cy="150" r="2.5" opacity=".4"/><circle cx="760" cy="300" r="3" opacity=".55"/><circle cx="880" cy="110" r="2.5" opacity=".4"/><circle cx="1250" cy="150" r="3" opacity=".5"/><circle cx="1330" cy="560" r="2.5" opacity=".45"/><circle cx="250" cy="380" r="2.5" opacity=".35"/><circle cx="690" cy="470" r="2.5" opacity=".5"/><circle cx="1180" cy="660" r="3" opacity=".4"/><circle cx="540" cy="350" r="2" opacity=".4"/></g>
+    <g transform="translate(1040 390) rotate(45)">
+      <rect x="-200" y="-200" width="400" height="400" fill="none" stroke="#9FE0D6" stroke-opacity=".24" stroke-width="3"/>
+      <rect x="-150" y="-150" width="300" height="300" fill="#041E22" stroke="#58B9B0" stroke-opacity=".8" stroke-width="4"/>
+      <rect x="-92" y="-92" width="184" height="184" fill="#0A3A40" stroke="#9FE0D6" stroke-width="3"/>
+      <rect x="-40" y="-40" width="80" height="80" fill="#F1EEE4"/>
+    </g>
+    <path d="M1040 70v56M1040 654v56M720 390h56M1304 390h56" stroke="#9FE0D6" stroke-opacity=".4" stroke-width="3"/>
+    <rect y="590" width="1600" height="140" fill="url(#gfog)"/>
+    <path d="M0 730h1600v170H0z" fill="#021417"/>
+    <ellipse cx="1040" cy="742" rx="340" ry="13" fill="#9FE0D6" opacity=".2"/>
+    <path d="M0 730h1600" stroke="#2A8F8E" stroke-width="4"/>
+    <path d="M80 730v40M240 730v24M400 730v40M560 730v24M720 730v40M880 730v24M1040 730v40M1200 730v24M1360 730v40M1520 730v24" stroke="#0F4F55" stroke-width="3"/>
+    <path fill="#0A3A40" d="M230 572h240v22H230zM540 668h230v22H540z"/>
+    <path fill="#58B9B0" d="M230 572h240v4H230zM540 668h230v4H540z"/>
+    <g fill="#F1EEE4">
+      <rect x="-11" y="-11" width="22" height="22" transform="translate(846 520) rotate(45)"/>
+      <rect x="-9" y="-9" width="18" height="18" transform="translate(790 468) rotate(45)" opacity=".8"/>
+      <rect x="-13" y="-13" width="26" height="26" transform="translate(880 606) rotate(45)"/>
+    </g>
+    <path d="M866 506l60-40M808 456l54-36M902 594l66-42" stroke="#F1EEE4" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(640 620)">
+      <path d="M-34-46L30 0l-64 46 18-46z" fill="#F1EEE4"/>
+      <path d="M-70-18h-40M-64 0h-64M-70 18h-40" stroke="#9FE0D6" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(744 610)" stroke="#F1EEE4" stroke-width="5" stroke-linecap="round">
+      <path d="M0-42v22M0 20v22M-42 0h22M20 0h22M-29-29l15 15M14 14l15 15M-29 29l15-15M14-14l15-15"/>
+    </g>
+    <g fill="#F1EEE4" font-family="Chivo Mono,monospace" font-weight="600">
+      <text x="964" y="838" font-size="30">PV</text>
+      <rect x="1024" y="812" width="28" height="28"/>
+    </g>
+    <g fill="none" stroke="#9FE0D6" stroke-opacity=".55" stroke-width="3">
+      <rect x="1064" y="812" width="28" height="28"/><rect x="1104" y="812" width="28" height="28"/><rect x="1144" y="812" width="28" height="28"/><rect x="1184" y="812" width="28" height="28"/><rect x="1224" y="812" width="28" height="28"/>
+      <rect x="600" y="104" width="400" height="18"/>
+      <circle cx="1490" cy="112" r="62" fill="#021417" fill-opacity=".7"/>
+      <rect x="664" y="800" width="52" height="52"/><rect x="732" y="800" width="52" height="52"/><rect x="800" y="800" width="52" height="52"/><rect x="868" y="800" width="52" height="52"/>
+    </g>
+    <rect x="605" y="109" width="132" height="8" fill="#F1EEE4"/>
+    <rect x="736" y="804" width="44" height="44" fill="#F1EEE4" fill-opacity=".85"/>
+    <circle cx="1482" cy="120" r="6" fill="#F1EEE4"/><circle cx="1514" cy="96" r="5" fill="#58B9B0"/><circle cx="1466" cy="88" r="4" fill="#58B9B0"/>
+  </symbol>
+
+  <!-- scène B : la course (vue arrière) -->
+  <symbol id="sc-b" viewBox="0 0 1600 900">
+    <rect width="1600" height="452" fill="url(#gb)"/>
+    <rect width="1600" height="900" fill="url(#gbs)"/>
+    <circle cx="800" cy="452" r="132" fill="#F1EEE4" opacity=".94"/>
+    <path d="M0 452l180-78 150 52 190-84 180 96 100 14 140-54 180 42 180-82 160 62 140-42v90H0z" fill="#0A3A40"/>
+    <rect y="452" width="1600" height="448" fill="url(#gbg)"/>
+    <path d="M736 452h128l640 448H96z" fill="#07090B"/>
+    <path d="M736 452L96 900M864 452l640 448" stroke="#F1EEE4" stroke-opacity=".75" stroke-width="6"/>
+    <g fill="#F1EEE4" opacity=".88"><path d="M797 468h6l2 20h-10zM794 514h12l4 42h-20zM788 594h24l8 78h-40zM776 724h48l16 132h-80z"/></g>
+    <g stroke="#9FE0D6" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"><path d="M150 516L30 566M300 610L70 714M1450 516l120 50M1300 610l230 104M90 460l-70 12M1510 460l70 12"/></g>
+    <g transform="translate(918 566)"><path d="M-36 2l8-28h56l8 28v16h-72z" fill="#0E1418" stroke="#58B9B0" stroke-width="3"/><path d="M-28 4h14v6h-14zM14 4h14v6H14z" fill="#9FE0D6"/></g>
+    <g transform="translate(800 760)">
+      <path d="M-156 62l30-102q10-30 50-30H76q40 0 50 30l30 102v40h-312z" fill="#0B1114" stroke="#9FE0D6" stroke-opacity=".85" stroke-width="4"/>
+      <path d="M-94-52H94l12 44h-212z" fill="#12343A"/>
+      <path d="M-132 24h62v16h-62zM70 24h62v16H70z" fill="#F1EEE4"/>
+    </g>
+    <g font-family="Chivo Mono,monospace" fill="#F1EEE4">
+      <text x="60" y="96" font-size="46" font-weight="700">1<tspan font-size="28" fill="#9FE0D6">/8</tspan></text>
+      <text x="1540" y="90" font-size="30" font-weight="600" text-anchor="end">TOUR 3/3</text>
+      <text x="1540" y="836" font-size="66" font-weight="700" text-anchor="end">187</text>
+      <text x="1540" y="870" font-size="22" text-anchor="end" fill="#9FE0D6">KM/H</text>
+    </g>
+  </symbol>
+
+  <!-- scène C : l'arène (vue de dessus) -->
+  <symbol id="sc-c" viewBox="0 0 1600 900">
+    <rect width="1600" height="900" fill="#06262B"/>
+    <rect width="1600" height="900" fill="url(#pc)"/>
+    <circle cx="760" cy="470" r="570" fill="none" stroke="#58B9B0" stroke-opacity=".4" stroke-width="4" stroke-dasharray="18 14"/>
+    <circle cx="820" cy="450" r="330" fill="#0A3A40" fill-opacity=".5" stroke="#F1EEE4" stroke-opacity=".6" stroke-width="3"/>
+    <g fill="#031A1E" stroke="#17696D" stroke-width="3">
+      <rect x="300" y="180" width="180" height="110" rx="8"/><rect x="1040" y="570" width="220" height="130" rx="8"/><rect x="540" y="650" width="120" height="120" rx="8"/><path d="M1120 150l140 30-30 120-130-40z"/><circle cx="430" cy="560" r="56"/><rect x="860" y="170" width="90" height="90" rx="8"/>
+    </g>
+    <path d="M760 470l250-140a286 286 0 0130 190z" fill="#F1EEE4" opacity=".12"/>
+    <path d="M738 446l56 24-56 24 14-24z" fill="#F1EEE4"/>
+    <g fill="none" stroke="#9FE0D6" stroke-width="5"><circle cx="980" cy="410" r="17"/><circle cx="1150" cy="330" r="17"/><circle cx="620" cy="300" r="17"/><circle cx="700" cy="640" r="17"/></g>
+    <path d="M804 462l140-42" stroke="#F1EEE4" stroke-width="4" stroke-dasharray="20 12" stroke-linecap="round"/>
+    <g transform="translate(980 410)" stroke="#F1EEE4" stroke-width="5" stroke-linecap="round"><path d="M-34-34l14 14M34 34L20 20M-34 34l14-14M34-34L20-20"/></g>
+    <rect x="1384" y="50" width="166" height="166" fill="#021417" fill-opacity=".82" stroke="#58B9B0" stroke-opacity=".7" stroke-width="3"/>
+    <circle cx="1462" cy="138" r="44" fill="none" stroke="#F1EEE4" stroke-opacity=".6" stroke-width="2"/><circle cx="1454" cy="144" r="5" fill="#F1EEE4"/>
+    <text x="56" y="88" font-family="Chivo Mono,monospace" font-size="30" font-weight="600" fill="#F1EEE4">RESTANTS 12</text>
+    <rect x="56" y="806" width="300" height="18" fill="none" stroke="#9FE0D6" stroke-opacity=".6" stroke-width="3"/><rect x="61" y="811" width="206" height="8" fill="#F1EEE4"/>
+    <rect x="56" y="836" width="300" height="12" fill="none" stroke="#9FE0D6" stroke-opacity=".4" stroke-width="2"/><rect x="60" y="840" width="118" height="4" fill="#9FE0D6"/>
+  </symbol>
+
+  <!-- webcam : buste abstrait -->
+  <symbol id="cam-0" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="url(#gc)"/>
+    <rect width="400" height="300" fill="url(#gcl)"/>
+    <rect x="28" y="22" width="8" height="172" rx="4" fill="#9FE0D6" opacity=".8"/>
+    <rect x="18" y="22" width="28" height="172" rx="14" fill="#9FE0D6" opacity=".1"/>
+    <path d="M296 78h104v6H296z" fill="#1B4A4E"/><path d="M310 40h22v38h-22zM338 52h16v26h-16zM362 30h24v48h-24z" fill="#17494E"/>
+    <rect x="116" y="92" width="168" height="230" rx="38" fill="#05090A"/>
+    <path d="M60 300c0-64 56-84 140-84s140 20 140 84z" fill="#1E5A5E"/>
+    <path d="M174 220l26 32 26-32" fill="none" stroke="#123B40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="181" y="178" width="38" height="52" rx="13" fill="#B98D69"/>
+    <ellipse cx="200" cy="142" rx="50" ry="58" fill="#DDB590"/>
+    <path d="M148 138c-6-52 22-66 52-66s58 14 52 68c-8-26-24-36-52-37-28 1-44 11-52 35z" fill="#0B1416"/>
+    <path d="M145 144c0-80 110-80 110 0" fill="none" stroke="#020304" stroke-width="9" stroke-linecap="round"/>
+    <rect x="133" y="126" width="21" height="44" rx="9" fill="#020304"/><rect x="246" y="126" width="21" height="44" rx="9" fill="#020304"/>
+    <path d="M143 168c2 28 20 36 42 31" fill="none" stroke="#020304" stroke-width="4" stroke-linecap="round"/><circle cx="187" cy="198" r="5" fill="#020304"/>
+  </symbol>
+  <symbol id="cam-rire" viewBox="0 0 400 300"><use href="#cam-0" width="400" height="300"/>
+    <path d="M172 139q9-11 18 0M210 139q9-11 18 0" fill="none" stroke="#2A1D14" stroke-width="4" stroke-linecap="round"/>
+    <path d="M181 159q19 30 38 0z" fill="#2A1512"/><path d="M184 160h32q-16 9-32 0z" fill="#F1EEE4"/>
+  </symbol>
+  <symbol id="cam-surprise" viewBox="0 0 400 300"><use href="#cam-0" width="400" height="300"/>
+    <circle cx="181" cy="139" r="6" fill="#2A1D14"/><circle cx="219" cy="139" r="6" fill="#2A1D14"/>
+    <path d="M170 123q11-9 21-3M209 120q10-6 21 3" fill="none" stroke="#2A1D14" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="200" cy="171" rx="9" ry="12" fill="#2A1512"/>
+  </symbol>
+  <symbol id="cam-calme" viewBox="0 0 400 300"><use href="#cam-0" width="400" height="300"/>
+    <circle cx="181" cy="140" r="4.5" fill="#2A1D14"/><circle cx="219" cy="140" r="4.5" fill="#2A1D14"/>
+    <path d="M190 170q10 5 20 0" fill="none" stroke="#2A1D14" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 30 24"><rect x="1" y="5" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="15.6" y="1" width="12.4" height="22" rx="2" fill="#FFC233"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="film" id="film">
+  <div class="fond"></div>
+  <div class="lueur lueur--g"></div>
+  <div class="lueur lueur--d"></div>
+
+  <!-- en-tête : la phrase de l'étape en cours, la marque, la règle graduée et sa tête de lecture -->
+  <header class="tete">
+    <div class="legendes">
+      <p class="leg"><b>01</b><span data-t="etape1"></span></p>
+      <p class="leg"><b>02</b><span data-t="etape2"></span></p>
+      <p class="leg"><b>03</b><span data-t="etape3"></span></p>
+      <p class="leg"><b>04</b><span data-t="etape4"></span></p>
+      <p class="leg"><b>05</b><span data-t="etape5"></span></p>
+      <p class="leg"><b>06</b><span data-t="etape6"></span></p>
+    </div>
+    <div class="marque"><svg><use href="#logo"/></svg>VoilaClip</div>
+    <div class="regle"><i></i></div>
+  </header>
+
+  <!-- la régie : le live 16:9, sa frise (onde, score, repères) et les signaux -->
+  <section class="regie">
+    <div class="mon">
+      <div class="mon__vue">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#sc-c" width="1600" height="900"/></svg>
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#sc-b" width="1600" height="900"/></svg>
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#sc-a" width="1600" height="900"/></svg>
+      </div>
+      <i class="mon__flash"></i>
+      <span class="crop"><i>9:16</i></span>
+      <div class="mon__cam">
+        <svg data-cam="calme" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#cam-calme" width="400" height="300"/></svg>
+        <svg data-cam="rire" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#cam-rire" width="400" height="300"/></svg>
+        <svg data-cam="surprise" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#cam-surprise" width="400" height="300"/></svg>
+      </div>
+      <span class="chip chip--tl"><span class="rec"></span><span data-t="direct"></span><em class="tc"></em></span>
+    </div>
+    <div class="tl">
+      <div class="tl__r"><span style="left:0">00:00</span><span style="left:25%">00:35</span><span style="left:50%">01:10</span><span style="left:75%">01:45</span></div>
+      <div class="tl__rev">
+        <div class="tl__w"><svg class="onde"></svg></div>
+        <div class="tl__s"><svg class="score"></svg></div>
+      </div>
+      <i class="tl__seuil"></i>
+      <p class="tl__k" data-t="score"></p>
+      <i class="tl__m" style="left:31%;width:5%"><b>1</b></i>
+      <i class="tl__m" style="left:58%;width:6%"><b>2</b></i>
+      <i class="tl__m" style="left:86.5%;width:5%"><b>3</b></i>
+      <i class="tl__live"></i>
+    </div>
+    <div class="vu">
+      <p class="t" data-t="signaux"></p>
+      <div><p data-t="voix"></p><i><b></b></i></div>
+      <div><p data-t="rires"></p><i><b></b></i></div>
+      <div><p data-t="visage"></p><i><b></b></i></div>
+      <div><p data-t="chat"></p><i><b></b></i></div>
+      <div><p data-t="jeu"></p><i><b></b></i></div>
+    </div>
+  </section>
+
+  <!-- du repère au short : le bus (format 16:9 seulement), tracé par scene.js -->
+  <svg class="bus" viewBox="0 0 1280 720"></svg>
+
+  <!-- les trois shorts 9:16 -->
+  <section class="shorts">
+    <figure class="short short--split">
+      <div class="short__vide">1</div>
+      <div class="short__scr">
+        <div class="short__cam"><svg viewBox="50 44 300 203" preserveAspectRatio="xMidYMid slice"><use href="#cam-rire" width="400" height="300"/></svg></div>
+        <div class="short__game"><svg viewBox="560 150 620 684" preserveAspectRatio="xMidYMid slice"><use href="#sc-c" width="1600" height="900"/></svg></div>
+        <span class="short__dur">0:34</span>
+        <p class="sub" data-sub="sub1"></p>
+        <span class="pub"><svg><use href="#i-check"/></svg><span data-t="publie"></span></span>
+        <span class="short__bar"><i></i></span>
+      </div>
+      <figcaption class="cap"><b>1</b><span data-t="short1"></span><small data-t="short1s"></small></figcaption>
+    </figure>
+    <figure class="short short--full">
+      <div class="short__vide">2</div>
+      <div class="short__scr">
+        <div class="short__game"><svg viewBox="547 0 506 900" preserveAspectRatio="xMidYMid slice"><use href="#sc-b" width="1600" height="900"/></svg></div>
+        <div class="short__cam"><svg viewBox="100 40 200 200" preserveAspectRatio="xMidYMid slice"><use href="#cam-rire" width="400" height="300"/></svg></div>
+        <span class="short__dur">0:41</span>
+        <span class="banner" data-t="banniere"></span>
+        <p class="sub" data-sub="sub2"></p>
+        <span class="pub"><svg><use href="#i-check"/></svg><span data-t="publie"></span></span>
+        <span class="short__bar"><i></i></span>
+      </div>
+      <figcaption class="cap"><b>2</b><span data-t="short2"></span><small data-t="short2s"></small></figcaption>
+    </figure>
+    <figure class="short short--split">
+      <div class="short__vide">3</div>
+      <div class="short__scr">
+        <div class="short__cam"><svg viewBox="50 44 300 203" preserveAspectRatio="xMidYMid slice"><use href="#cam-surprise" width="400" height="300"/></svg></div>
+        <div class="short__game"><svg viewBox="500 180 600 661" preserveAspectRatio="xMidYMid slice"><use href="#sc-a" width="1600" height="900"/></svg></div>
+        <span class="short__dur">0:28</span>
+        <p class="sub" data-sub="sub3"></p>
+        <span class="pub"><svg><use href="#i-check"/></svg><span data-t="publie"></span></span>
+        <span class="short__bar"><i></i></span>
+      </div>
+      <figcaption class="cap"><b>3</b><span data-t="short3"></span><small data-t="short3s"></small></figcaption>
+    </figure>
+  </section>
+
+  <!-- la carte « Post prêt à publier » -->
+  <section class="post">
+    <div class="pp">
+      <div class="pp__h"><h2 data-t="post"></h2><p class="k"><b>Short 1/3</b></p></div>
+      <div class="pp__b">
+        <div class="champ"><p class="k"><b data-t="titre"></b></p><div class="in"><span class="frappe"></span><i class="caret"></i></div></div>
+        <div class="champ"><p class="k"><b>Hashtags</b></p><div class="hs"><span></span><span></span><span></span></div></div>
+        <div class="deux">
+          <div class="champ"><p class="k"><b data-t="miniature"></b></p>
+            <div class="ths">
+              <span class="th"><svg viewBox="116 0 168 300" preserveAspectRatio="xMidYMid slice"><use href="#cam-rire" width="400" height="300"/></svg></span>
+              <span class="th th--choix">
+                <svg class="th__h" viewBox="50 44 300 203" preserveAspectRatio="xMidYMid slice"><use href="#cam-rire" width="400" height="300"/></svg>
+                <svg class="th__b" viewBox="560 150 620 684" preserveAspectRatio="xMidYMid slice"><use href="#sc-c" width="1600" height="900"/></svg>
+                <i class="th__on"></i><i class="th__ok"><svg><use href="#i-check"/></svg></i>
+              </span>
+              <span class="th"><svg viewBox="547 0 506 900" preserveAspectRatio="xMidYMid slice"><use href="#sc-c" width="1600" height="900"/></svg></span>
+            </div>
+          </div>
+          <div class="champ"><p class="k"><b data-t="publication"></b></p>
+            <div class="nets">
+              <span class="net"><i><b><svg><use href="#i-check"/></svg></b></i>YouTube Shorts</span>
+              <span class="net"><i><b><svg><use href="#i-check"/></svg></b></i>TikTok</span>
+              <span class="net"><i><b><svg><use href="#i-check"/></svg></b></i>Instagram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pp__f"><span class="btn"><i class="btn__rond"></i><svg><use href="#i-check"/></svg><span data-t="valider"></span></span></div>
+    </div>
+  </section>
+  <svg class="curseur" viewBox="0 0 22 22"><path d="M3 2l15 7-6.4 2.2L9.4 18z" fill="#fff" stroke="#0A0B0D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+  <!-- le carton de fin -->
+  <section class="fin">
+    <div class="lueur lueur--c"></div>
+    <div class="fin__logo">
+      <svg viewBox="0 0 30 24"><rect class="fin__cadre" x="1" y="5" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.9" pathLength="1"/><rect class="fin__vert" x="15.6" y="1" width="12.4" height="22" rx="2" fill="#FFC233"/></svg>
+      <span class="fin__nom">VoilaClip</span>
+    </div>
+    <p class="fin__l1" data-t="fin1"></p>
+    <p class="fin__l2" data-t="fin2"></p>
+  </section>
+</div>
+<script src="textes.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

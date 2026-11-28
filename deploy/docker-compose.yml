@@ -1,0 +1,68 @@
+# Développement et auto-hébergement. La production tourne dans Coolify (un conteneur site + workers) et reçoit le
+# direct sur la machine « direct » (infra/direct/README.md). Les variables viennent du coffre, jamais d'ici.
+services:
+  web:
+    build: ..
+    restart: unless-stopped
+    environment:
+      VOILACLIP_ENV: prod
+      DATA_DIR: /data
+      # Direct reçu par le MediaMTX ci-dessous ; son veilleur tourne dans le processus du site (voilaclip/serve.py).
+      DIRECT: local
+      DIRECT_API: http://mediamtx:9997
+    env_file: [.env]
+    # `live` : SEUL dossier partagé avec MediaMTX (il n'écrit que ses segments, il ne voit rien d'autre de /data).
+    volumes: [media:/data, live:/data/live]
+    depends_on: [postgres]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/sante')"]
+      interval: 30s
+
+  worker:
+    build: ..
+    restart: unless-stopped
+    command: ["python", "-m", "voilaclip.worker"]
+    environment:
+      VOILACLIP_ENV: prod
+      DATA_DIR: /data
+      DIRECT: local
+      FFMPEG_THREADS: "4"
+    env_file: [.env]
+    volumes: [media:/data, live:/data/live]
+    depends_on: [postgres]
+    # Un worker par conteneur ; on en ajoute quand l'attente dépasse 30 min.
+    deploy:
+      replicas: 1
+
+  # Réception du direct d'OBS (RTMP/SRT), enregistrée dans le volume `live`. Image minimale épinglée par empreinte
+  # (1.21.4), utilisateur de l'image de VoilaClip, lecture seule : la même que la machine « direct ».
+  mediamtx:
+    image: bluenviron/mediamtx@sha256:c730bccdbc8739f8f0c13cefe9bea8b61926f599b88fa4d0d229baa91846c7bc
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      # Le secret du récepteur, dans l'adresse : envoyé à VoilaClip en « Authorization: Basic ».
+      MTX_AUTHHTTPADDRESS: http://mediamtx:${LIVE_HOOK_SECRET:?secret du coffre}@web:8000/api/live/auth
+      TZ: UTC
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - live:/data/live
+    ports: ["1935:1935", "8890:8890/udp"]
+    depends_on: [web]
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: voilaclip
+      POSTGRES_USER: voilaclip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?mot de passe du coffre}
+    volumes: [pg:/var/lib/postgresql/data]
+
+volumes:
+  media:
+  live:
+  pg:

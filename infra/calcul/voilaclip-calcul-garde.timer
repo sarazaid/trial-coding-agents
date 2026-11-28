@@ -1,0 +1,12 @@
+# Un passage de la garde par minute (infra/calcul/garde.py). À activer EN DERNIER, une fois la machine amorcée et
+# essayée à la main (infra/calcul/README.md, « Installation »).
+[Unit]
+Description=VoilaClip - garde de la machine de calcul (chaque minute)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

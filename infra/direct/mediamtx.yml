@@ -1,0 +1,52 @@
+# MediaMTX de la machine « direct » (infra/direct/README.md) : reçoit les envois d'OBS (RTMPS 1936, RTMP 1935,
+# SRT 8890/udp) et les enregistre en segments fMP4 de 10 s dans /data/live/<chemin> (le volume de la machine).
+# Aucun lecteur : seule la publication est demandée, et VoilaClip la refuse sans la bonne clé de l'espace.
+# Image minimale (sans interpréteur de commandes) : AUCUN crochet. Début, fin et arrêts : le veilleur de VoilaClip lit l'API
+# locale ci-dessous (voilaclip/direct.py).
+logLevel: info
+readTimeout: 10s
+writeTimeout: 10s
+
+# Autorisation : VoilaClip, par HTTPS. La vraie adresse porte le secret du récepteur
+# (https://mediamtx:<LIVE_HOOK_SECRET>@voilaclip.fr/api/live/auth) et vient de MTX_AUTHHTTPADDRESS
+# (/etc/voilaclip/mediamtx.env, root 600) : jamais dans ce fichier.
+authMethod: http
+authHTTPAddress: http://127.0.0.1:1/voir-MTX_AUTHHTTPADDRESS
+authHTTPExclude:
+  - action: api
+
+# API de contrôle : publiée sur 127.0.0.1 de la machine seulement (voir mtx-lancer.sh).
+api: yes
+apiAddress: :9997
+metrics: no
+pprof: no
+playback: no
+
+rtsp: no
+hls: no
+webrtc: no
+moq: no
+srt: yes
+srtAddress: :8890
+rtmp: yes
+rtmpAddress: :1935
+# « optional » : RTMPS sur 1936 et RTMP en clair sur 1935 (repli). Sans certificat, mtx-lancer.sh passe
+# MTX_RTMPENCRYPTION=no (MediaMTX ne démarrerait pas).
+rtmpEncryption: optional
+rtmpsAddress: :1936
+rtmpServerKey: /certs/privkey.pem
+rtmpServerCert: /certs/fullchain.pem
+
+pathDefaults:
+  # Un seul envoi par chemin : un second envoi est refusé tant que le premier tourne (il ne le remplace pas).
+  overridePublisher: no
+  record: yes
+  recordPath: /data/live/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordFormat: fmp4
+  recordPartDuration: 1s
+  recordSegmentDuration: 10s
+  # Filet : VoilaClip range et efface chaque segment au fil de l'eau ; ce qui resterait part au bout de 24 h.
+  recordDeleteAfter: 24h
+
+paths:
+  all_others: {}
